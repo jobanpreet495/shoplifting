@@ -1,0 +1,55 @@
+# Alert Configuration
+
+# Alert channels
+channels:
+  console:
+    enabled: true
+  
+  webhook:
+    enabled: false
+    url: "https://your-server.com/alerts"
+  
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    from_email: "alerts@yourstore.com"
+    to_emails:
+      - "security@yourstore.com"
+  
+  sms:
+    enabled: false
+    provider: "twilio"
+    account_sid: "your_account_sid"
+    auth_token: "your_auth_token"
+    from_number: "+1234567890"
+    to_numbers:
+      - "+1987654321"
+
+# Alert settings
+settings:
+  # Minimum time between alerts for same track (seconds)
+  cooldown_period: 60
+  
+  # Save video evidence
+  save_video_clip: true
+  clip_duration: 10  # seconds
+  clip_before_alert: 5  # seconds before alert
+  
+  # Alert deduplication
+  deduplicate: true
+  dedup_window: 300  # seconds
+  
+  # Priority levels
+  priorities:
+    CRITICAL: 1
+    HIGH: 2
+    MEDIUM: 3
+    LOW: 4
+
+# Evidence storage
+evidence:
+  storage_path: "./alerts/evidence"
+  keep_days: 30
+  format: "mp4"
+  resolution: [720, 1280]
